@@ -1,0 +1,21 @@
+{
+  "short_name": "dropsIoT",
+  "name": "dropsIoT - Plataforma para gerenciamento de sensores",
+  "icons": [
+    {
+      "src": "/android-chrome-192x192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "/android-chrome-512x512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ],
+  "start_url": "/",
+  "background_color": "#ffffff",
+  "theme_color": "#0071B5",
+  "display": "standalone",
+  "orientation": "portrait"
+}

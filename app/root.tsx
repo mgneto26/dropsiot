@@ -1,3 +1,4 @@
+import { css, Global, ThemeProvider } from "@emotion/react";
 import {
   isRouteErrorResponse,
   Links,
@@ -6,26 +7,98 @@ import {
   Scripts,
   ScrollRestoration,
 } from "react-router";
-
 import type { Route } from "./+types/root";
-import "./app.css";
+import { theme } from "./styles/theme";
 
 export const links: Route.LinksFunction = () => [
-  { rel: "preconnect", href: "https://fonts.googleapis.com" },
-  {
-    rel: "preconnect",
-    href: "https://fonts.gstatic.com",
-    crossOrigin: "anonymous",
-  },
-  {
-    rel: "stylesheet",
-    href: "https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap",
-  },
+  { rel: "manifest", href: "/manifest.json" },
 ];
+
+export const globalStyles = css`
+  @font-face {
+    font-family: "Lora";
+    src: url("/fonts/Lora-VariableFont_wght.ttf") format("truetype");
+    font-weight: 400 700;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Lora";
+    src: url("/fonts/Lora-Italic-VariableFont_wght.ttf") format("truetype");
+    font-weight: 400 700;
+    font-style: italic;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Inter";
+    src: url("/fonts/Inter-VariableFont_opsz,wght.ttf") format("truetype");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    font-size: 16px;
+    font-family: "Inter", sans-serif;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: #F5F5F5;
+    color: ${theme.colors.text.primary};
+    font-family: inherit;
+    font-size: 1rem; // 16px
+    line-height: 1.6; // 25.6px
+    font-weight: 400; // regular
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    margin: 0;
+    padding: 0;
+  }
+
+  // 	Texto principal
+  p {
+    margin: 0;
+    padding: 0,
+    font-family: "Lora";
+    font-size: 1.125rem; // 18px
+    line-height: 1.3; // 23.4px
+    font-weight: 500; // medium
+    color: ${theme.colors.text.primary};
+  }
+
+  // Direitos autorais, avisos legais ou observações laterais
+  small {
+    font-family: "Inter";
+    font-size: 0.875rem; //14px
+  }
+
+  a {
+    color: ${theme.colors.action.primary};
+    text-decoration: none;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: ${theme.colors.action.secondary};
+    }
+  }
+`;
 
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="pt-BR">
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -33,6 +106,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <Links />
       </head>
       <body>
+        <Global styles={globalStyles} />
         {children}
         <ScrollRestoration />
         <Scripts />
@@ -42,19 +116,24 @@ export function Layout({ children }: { children: React.ReactNode }) {
 }
 
 export default function App() {
-  return <Outlet />;
+  return (
+    <ThemeProvider theme={theme}>
+      <Global styles={globalStyles} />
+      <Outlet />
+    </ThemeProvider>
+  );
 }
 
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
   let message = "Oops!";
-  let details = "An unexpected error occurred.";
+  let details = "Ocorreu um erro inesperado.";
   let stack: string | undefined;
 
   if (isRouteErrorResponse(error)) {
-    message = error.status === 404 ? "404" : "Error";
+    message = error.status === 404 ? "404" : "Erro";
     details =
       error.status === 404
-        ? "The requested page could not be found."
+        ? "A página solicitada não foi encontrada."
         : error.statusText || details;
   } else if (import.meta.env.DEV && error && error instanceof Error) {
     details = error.message;
@@ -62,11 +141,25 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
   }
 
   return (
-    <main className="pt-16 p-4 container mx-auto">
+    <main
+      css={css`
+        padding: 4rem 1.5rem;
+        max-width: 64rem;
+        margin: 0 auto;
+      `}
+    >
       <h1>{message}</h1>
       <p>{details}</p>
       {stack && (
-        <pre className="w-full p-4 overflow-x-auto">
+        <pre
+          css={css`
+            width: 100%;
+            padding: 1rem;
+            overflow-x: auto;
+            background: #f4f4f5;
+            margin-top: 1rem;
+          `}
+        >
           <code>{stack}</code>
         </pre>
       )}
