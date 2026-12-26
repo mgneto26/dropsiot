@@ -14,6 +14,7 @@ import { theme, type AppTheme } from "~/styles/theme";
 import { useEffect, useRef, useState } from "react";
 import BlogCarousel2 from "~/components/blog-carousel2";
 import { CardFuncoes } from "~/components/card-funcoes";
+import { Menu, X } from "lucide-react";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(useGSAP);
@@ -33,12 +34,7 @@ const s = {
     alignItems: "center",
     padding: "0 24px",
   }),
-  layoutLink: css({
-    display: "flex",
-    flexDirection: "row",
-    gap: 42,
-    listStyle: "none",
-  }),
+
   linkStyle: (theme: AppTheme) =>
     css({
       position: "relative",
@@ -358,36 +354,121 @@ const s = {
       textAlign: "center",
       marginBottom: 8,
     }),
+  layoutNavigation: css({
+    position: "relative",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "space-between",
+    padding: "1rem 2rem",
+
+    "@media (max-width: 768px)": {
+      padding: "1rem 1.25rem",
+    },
+  }),
+  logo: css({
+    width: "6rem",
+    height: "auto",
+
+    "@media (max-width: 768px)": {
+      width: "3.5rem",
+    },
+  }),
+  menuButton: css({
+    display: "none",
+    background: "transparent",
+    border: "none",
+    cursor: "pointer",
+    padding: "0.5rem",
+    color: "#1e293b",
+
+    "@media (max-width: 768px)": {
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+    },
+  }),
+  layoutLink: (isOpen: boolean) =>
+    css({
+      display: "flex",
+      alignItems: "center",
+      gap: "2rem",
+      listStyle: "none",
+      margin: 0,
+      padding: 0,
+
+      "@media (max-width: 768px)": {
+        display: isOpen ? "flex" : "none",
+        flexDirection: "column",
+        alignItems: "stretch",
+        position: "absolute",
+        top: "100%",
+        left: 0,
+        right: 0,
+        backgroundColor: "#F5F5F5",
+        padding: "1.5rem",
+        gap: "1.25rem",
+        boxShadow: "0 10px 15px -3px rgba(0, 0, 0, 0.1)",
+        borderTop: "1px solid #f1f5f9",
+        zIndex: 50,
+      },
+    }),
 };
 
 export default function Home() {
   const navigate = useNavigate();
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const closeMenu = () => setMenuOpen(false);
 
   return (
     <main css={s.WrapperStyle}>
       <header>
-        <nav css={s.LayoutNavigation}>
+        <nav css={s.layoutNavigation}>
           <img
             src={logodrops}
             width={120}
             height="auto"
-            className="w-24 md:w-14"
+            css={s.logo}
             alt="Logomarca dropsIoT, no topo do site"
           />
-          <ul css={s.layoutLink}>
+          <button
+            type="button"
+            css={s.menuButton}
+            onClick={() => setMenuOpen((prev) => !prev)}
+            aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
+            aria-expanded={menuOpen}
+          >
+            {menuOpen ? (
+              // Ícone X (Fechar)
+              <X size={28} />
+            ) : (
+              // Ícone Hambúrguer
+              <Menu size={28} />
+            )}
+          </button>
+
+          <ul css={s.layoutLink(menuOpen)}>
             <li key={1}>
-              <NavLink css={s.linkStyle} to="/sobre">
-                {"Sobre"}
+              <NavLink css={s.linkStyle} to="/sobre" onClick={closeMenu}>
+                Sobre
               </NavLink>
             </li>
             <li key={2}>
-              <NavLink css={s.linkStyle} to="https://www.app.dropsiot.com.br">
-                {"Documentação"}
+              <NavLink
+                css={s.linkStyle}
+                to="https://www.app.dropsiot.com.br"
+                onClick={closeMenu}
+              >
+                Documentação
               </NavLink>
             </li>
             <li key={3}>
-              <NavLink css={s.linkStyle2} to="https://www.app.dropsiot.com.br">
-                {"Dashboard"}
+              <NavLink
+                css={s.linkStyle2}
+                to="https://www.app.dropsiot.com.br"
+                onClick={closeMenu}
+              >
+                Dashboard
               </NavLink>
             </li>
           </ul>
