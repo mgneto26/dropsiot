@@ -115,16 +115,19 @@ const s = {
     }),
   LayoutBox: css({
     maxWidth: 480,
-
-    [theme.mediaQueries.sm]: {
-      "& > img:nth-of-type(1)": {
-        width: 300,
-      },
-      "img:nth-of-type(1)": {
+  }),
+  wrapperIcon: (theme: AppTheme) =>
+    css({
+      [theme.mediaQueries.sm]: {
         width: 20,
       },
-    },
-  }),
+    }),
+  wrapperImagem: (theme: AppTheme) =>
+    css({
+      [theme.mediaQueries.sm]: {
+        width: 300,
+      },
+    }),
 
   section2: css({
     backgroundColor: "#f3f4f6",
@@ -516,7 +519,7 @@ export default function Home() {
             </div>
           </div>
           <div css={s.LayoutBox}>
-            <img src={imagemMain} width={480} />
+            <img src={imagemMain} css={s.wrapperImagem} width={480} />
           </div>
         </div>
       </header>
