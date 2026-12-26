@@ -119,7 +119,7 @@ const s = {
   wrapperIcon: (theme: AppTheme) =>
     css({
       [theme.mediaQueries.sm]: {
-        width: 20,
+        width: 16,
       },
     }),
   wrapperImagem: (theme: AppTheme) =>
@@ -184,13 +184,12 @@ const s = {
   sectionContainer: css({
     margin: "auto",
     display: "flex",
-    minWidth: "320px",
-    maxWidth: "1320px",
+
     flexWrap: "wrap",
     alignItems: "center",
     justifyContent: "center",
-    gap: "1.5rem", // gap-6 (24px)
-    padding: "1.75rem 2.75rem", // py-7 (28px) px-11 (44px)
+    gap: "1.5rem",
+    padding: "1.75rem 2.75rem",
   }),
   textColumn: css({
     transition: "opacity 300ms ease",
@@ -200,6 +199,7 @@ const s = {
     flexWrap: "wrap",
     gap: "0.5rem",
     textAlign: "center",
+
     "@media (max-width: 767px)": {
       width: "270px",
     },
@@ -402,16 +402,15 @@ const s = {
       "@media (max-width: 768px)": {
         display: isOpen ? "flex" : "none",
         flexDirection: "column",
-        alignItems: "stretch",
+        width: "100%",
+        justifyContent: "center",
         position: "absolute",
         top: "100%",
-        left: 0,
-        right: 0,
-        backgroundColor: "#F5F5F5",
+        background: "#ffffff",
         padding: "1.5rem",
         gap: "1.25rem",
-        boxShadow: "0 10px 15px -3px rgba(0, 0, 0, 0.1)",
-        borderTop: "1px solid #f1f5f9",
+        boxShadow: "0 20px 15px -3px rgba(0, 0, 0, 0.1)",
+        borderTop: "1px solid #000000",
         zIndex: 50,
       },
     }),
@@ -484,21 +483,28 @@ export default function Home() {
               trabalhamos na diversidade de sensores, em redes LoRaWAN, levando
               IoT para seu negócio
             </p>
-            <div
+            {/* <div
               css={{
                 display: "flex",
                 paddingBlock: 24,
                 justifyContent: "center",
               }}
             >
-              {/* <BNeubrutalism
+              <BNeubrutalism
                 type="submit"
                 label="Ler mais"
                 variant="secondary"
                 onClick={() => navigate("/saiba-mais")}
-              /> */}
-            </div>
-            <div css={{ display: "flex", gap: 12, alignItems: "center" }}>
+              />
+            </div> */}
+            <div
+              css={{
+                display: "flex",
+                gap: 12,
+                marginTop: 24,
+                alignItems: "center",
+              }}
+            >
               <address>Sigam-nos:</address>
               <a
                 href="https://www.linkedin.com/company/dropsiot"
@@ -506,7 +512,7 @@ export default function Home() {
                 rel="nofollow noreferrer"
                 aria-label="Link para rede sociais, Linkedin"
               >
-                <img src={InBug} width={32} />
+                <img src={InBug} css={s.wrapperIcon} width={32} />
               </a>
               {/* <a
                 href=""
@@ -554,22 +560,22 @@ export default function Home() {
               <span css={s.kicker}>Projetos</span>
               <h2 css={s.heading}>Planejamento de RF</h2>
             </div>
-            <p css={s.paragraph}>
+            <p css={s.subtitle}>
               análise de cenários de implantação, realização de estudos de
               propagação e participação no desenvolvimento de arquiteturas para
               redes IoT baseadas em LoRa.
             </p>
-            <div
+            {/* <div
               css={{
                 display: "flex",
                 paddingBlock: 24,
                 justifyContent: "center",
               }}
             >
-              {/* <BNeubrutalism type="submit" label="Ler mais" variant="secondary">
+              <BNeubrutalism type="submit" label="Ler mais" variant="secondary">
                 saiba mais
-              </BNeubrutalism> */}
-            </div>
+              </BNeubrutalism>
+            </div> */}
           </div>
           <img alt="Imagem responsiva" css={s.responsiveImage} src={ondaRF} />
         </div>
