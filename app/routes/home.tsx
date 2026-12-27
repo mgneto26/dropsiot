@@ -1,20 +1,18 @@
 import { css } from "@emotion/react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
-import { NavLink, useNavigate } from "react-router";
+import { NavLink } from "react-router";
 
 import logodrops from "../assets/logoDropsColor.svg";
 import imagemMain from "../assets/dashdrops.webp";
 import ondaRF from "../assets/simulacaoRF.png";
 import cc from "../assets/cc.webp";
 import InBug from "../assets/InBug-Black.png";
-import LiBug from "../assets/Instagram_Glyph_Black.png";
-import BNeubrutalism from "~/components/bta-neubrutalism";
-import { theme, type AppTheme } from "~/styles/theme";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import BlogCarousel2 from "~/components/blog-carousel2";
 import { CardFuncoes } from "~/components/card-funcoes";
 import { Menu, X } from "lucide-react";
+import type { AppTheme } from "~/styles/theme";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(useGSAP);
@@ -60,10 +58,11 @@ const s = {
       transition: "color 0.25s ease",
       ...theme.typography.CTA,
       color: "#ffffff",
-      background: "linear-gradient(90deg, #ff512f, #dd2476, #4a00e0)",
+      background: "linear-gradient(130deg, #F77F00, #252525, #0071B5)",
       WebkitBackgroundClip: "text",
       backgroundClip: "text",
       WebkitTextStroke: "4px transparent",
+      paddingInline: 2,
       paintOrder: "stroke fill",
       "&:hover": {
         color: theme.colors.action.accent,
@@ -417,7 +416,6 @@ const s = {
 };
 
 export default function Home() {
-  const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
 
   const closeMenu = () => setMenuOpen(false);
@@ -458,7 +456,7 @@ export default function Home() {
             <li key={2}>
               <NavLink
                 css={s.linkStyle}
-                to="https://www.app.dropsiot.com.br"
+                to="https://dropsiot.gitbook.io/docs"
                 onClick={closeMenu}
               >
                 Documentação
@@ -512,7 +510,7 @@ export default function Home() {
                 rel="nofollow noreferrer"
                 aria-label="Link para rede sociais, Linkedin"
               >
-                <img src={InBug} css={s.wrapperIcon} width={32} />
+                <img src={InBug} css={s.wrapperIcon} width={24} />
               </a>
               {/* <a
                 href=""
@@ -642,7 +640,7 @@ export default function Home() {
           <div css={s.purposeColumn}>
             <h4 css={s.footerHeading}>Propósito</h4>
             <p css={s.purposeText}>
-              Oferecer experiências relevantes e históricas.
+              Oferecer experiências relevantes e históricas com sensores IoT.
             </p>
             <div css={s.ccWrapper}>
               <a

@@ -1,6 +1,10 @@
 {
   "name": "dropsiot",
+  "version": "2.0.2",
   "private": true,
+  "description": "Plataforma para gerenciamento de sensores",
+  "author": "Mario Neto",
+  "license": "CC0-1.0",
   "type": "module",
   "scripts": {
     "build": "react-router build",
